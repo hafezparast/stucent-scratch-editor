@@ -24,4 +24,21 @@ body,
     min-height: 640px;
 }
 
+/*
+ * Small stage (setStageSize, PROTOCOL.md): the editor lays out in 640 x 320 px instead of 1024 x 640 px.
+ * 320 px tall is a phone held sideways in full screen (stucent_v5#16792): the menu, the 180 px stage and
+ * the top of the sprite list fit, and the blocks keep their real size instead of being scaled down.
+ */
+html.stucent-small-stage,
+.stucent-small-stage body,
+.stucent-small-stage .stucent-app {
+    min-width: 640px;
+    min-height: 320px;
+}
+
+/* gui.css pins the editor column's basis to a 1024 px layout; here it only has to leave room for the small stage. */
+.stucent-small-stage [class*="gui_editor-wrapper"] {
+    flex-basis: calc(640px - 264px);
+}
+
 * { box-sizing: border-box; }
