@@ -121,8 +121,8 @@ refused. `undo` is a one-time token: `undo` removes the added script and puts
 back the replaced one.
 
 **`setStageSize`**: `small` gives the stage 240 x 180 px (half of the standard
-480 x 360) and lets the editor lay out down to 640 px wide (the page's minimum
-width is 1024 px otherwise): the host asks for it when the frame is narrower
+480 x 360) and lets the editor lay out down to 640 x 320 px (the page's minimum
+is 1024 x 640 px otherwise; 320 px tall is a phone held sideways in full screen): the host asks for it when the frame is narrower
 than 1024 px (a tablet, a question column) instead of scaling the wide layout
 down. `normal` goes back to the large stage and the 1024 px minimum. The size
 is kept across `load`; the stage-size buttons in the editor still work, but

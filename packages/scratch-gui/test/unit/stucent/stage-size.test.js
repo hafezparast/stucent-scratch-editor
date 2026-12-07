@@ -45,6 +45,14 @@ describe('setStageSize', () => {
         expect(root.classes.size).toBe(0);
     });
 
+    test('the small stage lays out from 640 x 320 px (a phone held sideways, stucent_v5#16792)', () => {
+        const css = fs.readFileSync(path.join(__dirname, '../../../src/stucent/stucent.raw.css'), 'utf8');
+        const rule = css.slice(css.indexOf('html.stucent-small-stage'));
+        const body = rule.slice(rule.indexOf('{') + 1, rule.indexOf('}'));
+        expect(body).toMatch(/min-width:\s*640px/);
+        expect(body).toMatch(/min-height:\s*320px/);
+    });
+
     test('the sizes are the protocol\'s and the editor advertises the request', () => {
         expect(STAGE_SIZES).toEqual(['normal', 'small']);
         // mount.jsx pulls in the whole GUI (and a webpack alias), so read it as text.
